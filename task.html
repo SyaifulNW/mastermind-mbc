@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HRD Tasks - Growth Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { margin:0; font-family:Segoe UI, sans-serif; background:#f4f6f9; }
+    header { background:#2c3e50; color:#fff; padding:15px 20px; display:flex; justify-content:space-between; align-items:center;}
+    header h1{margin:0; font-size:20px;}
+    .container { display:flex; }
+
+    /* Sidebar */
+    aside {
+      width:240px; background:#34495e; color:#fff; min-height:100vh; padding:20px 0;
+    }
+    aside ul{list-style:none; padding:0; margin:0;}
+    aside ul li a{
+      display:block; padding:12px 20px; color:#ecf0f1; text-decoration:none;
+      transition:.2s; font-size:16px;
+    }
+    aside ul li a:hover{ background:#1abc9c; padding-left:25px; }
+
+    /* Main Content */
+    main { flex:1; padding:20px; }
+    main h2{margin-top:0;}
+
+    .task-card {
+      background:#fff; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,.1);
+      margin-bottom:15px; overflow:hidden;
+    }
+    .task-header {
+      background:#1abc9c; color:#fff; padding:15px;
+      display:flex; justify-content:space-between; align-items:center;
+      cursor:pointer;
+    }
+    .task-header h3 { margin:0; font-size:18px; }
+    .task-header small { font-size:13px; opacity:.9; }
+
+    .task-body { display:none; padding:20px; }
+    .task-body h4 { margin-top:0; font-size:16px; color:#2c3e50; }
+    .initiatives { margin-top:10px; }
+    .initiatives li { margin-bottom:8px; font-size:14px; }
+    .initiatives li i { color:#3498db; margin-right:6px; }
+
+    .timeline {
+      height:8px; background:#ecf0f1; border-radius:8px; margin:10px 0;
+      overflow:hidden;
+    }
+    .timeline-fill {
+      height:100%; background:#2ecc71; width:0%; transition:width .4s;
+    }
+
+    .btn {
+      display:inline-block; padding:6px 12px; font-size:13px;
+      background:#34495e; color:#fff; border-radius:6px;
+      text-decoration:none; cursor:pointer; margin-top:10px; margin-right:5px;
+    }
+    .btn:hover { background:#1abc9c; }
+
+    footer{background:#2c3e50; color:#fff; text-align:center; padding:10px; margin-top:20px;}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Growth Management System</h1>
+  <div>Halo, User <i class="fa-solid fa-user-circle"></i></div>
+</header>
+
+<div class="container">
+  <!-- Sidebar -->
+  <aside>
+    <ul>
+      <li><a href="landing.html">📊 Dashboard</a></li>
+      <li><a href="task.html">📋 Tasks</a></li>
+      <li><a href="#">🗓 Sprint</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <h2>📋 HRD Tasks (Tahap 1 & 2)</h2>
+
+    <!-- Task 1 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>1. Menyadari Bahwa Karyawan adalah Aset Bisnis</h3>
+        <small>Deadline: 25 Agustus 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Mengubah mindset manajemen dan pemilik bahwa SDM adalah investasi.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:40%"></div></div>
+        <h4>Inisiatif & Dokumen:</h4>
+        <ul class="initiatives">
+          <li>📄 Workshop internal → <i>Workshop Material & Attendance List</i></li>
+          <li>📄 Data kontribusi karyawan → <i>Employee Contribution Report</i></li>
+          <li>📄 Kisah sukses karyawan → <i>Employee Success Story Sheet</i></li>
+          <li>📄 Program penghargaan → <i>Employee Award Policy</i></li>
+          <li>📄 Indikator ROI SDM → <i>HR ROI Template</i></li>
+        </ul>
+        <a class="btn" onclick="updateTimeline(this,60)">Update Progress +20%</a>
+      </div>
+    </div>
+
+    <!-- Task 2 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>2. Menentukan Nilai, Budaya, dan Prinsip Dasar SDM</h3>
+        <small>Deadline: 10 Sep 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Menjadi fondasi rekrutmen, pengembangan, dan evaluasi.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:25%"></div></div>
+        <h4>Inisiatif & Dokumen:</h4>
+        <ul class="initiatives">
+          <li>📄 FGD manajemen → <i>Core Values Draft</i></li>
+          <li>📄 Mapping perilaku → <i>Value-to-Behavior Mapping</i></li>
+          <li>📄 Culture Book → <i>Company Culture Handbook</i></li>
+          <li>📄 Orientasi karyawan → <i>Onboarding Presentation</i></li>
+        </ul>
+        <a class="btn" onclick="updateTimeline(this,50)">Update Progress +25%</a>
+      </div>
+    </div>
+
+    <!-- Task 3 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>3. Membuat Struktur Organisasi dan Jobdesc</h3>
+        <small>Deadline: 20 Sep 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Membuat peran jelas untuk efisiensi kerja.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:30%"></div></div>
+        <ul class="initiatives">
+          <li>📄 Struktur organisasi → <i>Org Chart</i></li>
+          <li>📄 Jobdesc per posisi → <i>Job Description File</i></li>
+          <li>📄 SOP HR → <i>HR SOP Document</i></li>
+        </ul>
+        <a class="btn" onclick="updateTimeline(this,60)">Update Progress</a>
+      </div>
+    </div>
+
+    <!-- Task 4 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>4. Membuat Sistem Rekrutmen</h3>
+        <small>Deadline: 1 Okt 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Proses seleksi transparan dan efektif.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:20%"></div></div>
+        <ul class="initiatives">
+          <li>📄 Alur rekrutmen → <i>Recruitment Flowchart</i></li>
+          <li>📄 Template interview → <i>Interview Form</i></li>
+          <li>📄 Psikotes → <i>Psychotest Library</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Task 5 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>5. Membuat Sistem Kontrak & Peraturan Kerja</h3>
+        <small>Deadline: 10 Okt 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Kepastian hukum & hak kewajiban karyawan.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:10%"></div></div>
+        <ul class="initiatives">
+          <li>📄 Draft kontrak → <i>Contract Template</i></li>
+          <li>📄 Tata tertib → <i>Work Regulations</i></li>
+          <li>📄 PKB → <i>Company Agreement</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Task 6 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>6. Sistem Onboarding</h3>
+        <small>Deadline: 20 Okt 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Mempercepat adaptasi karyawan baru.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:15%"></div></div>
+        <ul class="initiatives">
+          <li>📄 Modul orientasi → <i>Onboarding Booklet</i></li>
+          <li>📄 Buddy system → <i>Mentor Assignment</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Task 7 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>7. Sistem Penilaian Kinerja</h3>
+        <small>Deadline: 30 Okt 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Evaluasi objektif & transparan.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:20%"></div></div>
+        <ul class="initiatives">
+          <li>📄 KPI Matrix → <i>KPI Document</i></li>
+          <li>📄 Form appraisal → <i>Appraisal Form</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Task 8 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>8. Sistem Pengembangan SDM</h3>
+        <small>Deadline: 10 Nov 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Meningkatkan kompetensi karyawan.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:10%"></div></div>
+        <ul class="initiatives">
+          <li>📄 Training Plan → <i>Training Calendar</i></li>
+          <li>📄 Feedback → <i>Training Evaluation</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Task 9 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>9. Sistem Kompensasi & Benefit</h3>
+        <small>Deadline: 20 Nov 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Meningkatkan motivasi & retensi.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:5%"></div></div>
+        <ul class="initiatives">
+          <li>📄 Struktur gaji → <i>Salary Grid</i></li>
+          <li>📄 Benefit tambahan → <i>Benefit Policy</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Task 10 -->
+    <div class="task-card">
+      <div class="task-header">
+        <h3>10. Sistem Retensi & Exit Interview</h3>
+        <small>Deadline: 30 Nov 2025</small>
+      </div>
+      <div class="task-body">
+        <p><b>Tujuan:</b> Mengurangi turnover karyawan.</p>
+        <div class="timeline"><div class="timeline-fill" style="width:0%"></div></div>
+        <ul class="initiatives">
+          <li>📄 Exit Interview Form</li>
+          <li>📄 Analisis turnover</li>
+          <li>📄 Retention Program</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>&copy; 2025 GMS - MBC</footer>
+
+<script>
+  // Accordion toggle
+  document.querySelectorAll(".task-header").forEach(header=>{
+    header.addEventListener("click",()=>{
+      const body = header.nextElementSibling;
+      body.style.display = body.style.display === "block" ? "none" : "block";
+    });
+  });
+
+  // Update timeline dynamically
+  function updateTimeline(btn,newPercent){
+    const timeline = btn.parentElement.querySelector(".timeline-fill");
+    timeline.style.width = newPercent+"%";
+  }
+</script>
+</body>
+</html>
